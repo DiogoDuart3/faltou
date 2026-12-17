@@ -1,6 +1,7 @@
 # syntax=docker/dockerfile:1
 # composer:2 floats to the newest PHP (8.6 broke installs); build deps on the runtime PHP line.
-FROM serversideup/php:8.4-cli@sha256:8eeb7d55cb5b413248ee8e807c7aa03ace3578ae009ef0009f993ef277acab2a AS vendor
+FROM serversideup/php:8.4.29-cli@sha256:38d1df98b16cd2962ce87416bf76e06939a25c574c992b97021105a9e70a582b AS vendor
+RUN php -r 'exit(version_compare(PHP_VERSION, "8.4.29", ">=") && PHP_VERSION_ID < 80500 ? 0 : 1);'
 USER root
 WORKDIR /app
 COPY composer.json composer.lock ./
@@ -15,7 +16,8 @@ RUN npm ci --no-audit --no-fund
 COPY . ./
 RUN npm run build
 
-FROM serversideup/php:8.4-fpm-nginx@sha256:ef1ee6067203c5a1ca62550ba384f118e8a519a88f64fac47475fddf96f1bad6
+FROM serversideup/php:8.4.29-fpm-nginx@sha256:7c716c0e4034b1e07064e5df8fede9d4289b7875adc1f2c9bca0b536cad35a9a
+RUN php -r 'exit(version_compare(PHP_VERSION, "8.4.29", ">=") && PHP_VERSION_ID < 80500 ? 0 : 1);'
 ENV APP_BASE_DIR=/var/www/html \
     AUTORUN_ENABLED=false \
     PHP_OPCACHE_ENABLE=1
