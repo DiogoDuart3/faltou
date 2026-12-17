@@ -6,6 +6,22 @@ MCP and A2A also work without credentials.
 
 ## Agent registration
 
+Agents can register anonymously using the following self-contained agent_auth metadata.
+The register_uri issues a temporary bearer token directly. There is no account to claim.
+
+```json
+{
+  "agent_auth": {
+    "skill": "https://faltou.pt/auth.md",
+    "register_uri": "https://faltou.pt/api/agent/register",
+    "identity_types_supported": ["anonymous"],
+    "anonymous": {
+      "credential_types_supported": ["access_token"]
+    }
+  }
+}
+```
+
 The only supported registration method is anonymous. A short-lived credential enables
 batch queries for up to five localities. No email, password or user identity is needed.
 

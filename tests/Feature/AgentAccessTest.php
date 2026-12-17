@@ -27,6 +27,11 @@ test('anonymous agent credentials allow only short-lived batch reads', function 
 });
 
 test('agent registration instructions are discoverable without a token', function () {
-    $this->get('/auth.md')->assertOk()->assertHeader('Content-Type', 'text/markdown; charset=UTF-8')
-        ->assertSee('# Faltou auth.md')->assertSee('/api/agent/register')->assertSee('/api/agent/summaries');
+    $document = $this->get('/auth.md')->assertOk()->assertHeader('Content-Type', 'text/markdown; charset=UTF-8')
+        ->assertSee('# Faltou auth.md')->assertSee('/api/agent/register')->assertSee('/api/agent/summaries')->getContent();
+    preg_match('/```json\s+(.+?)\s+```/s', $document, $matches);
+    $metadata = json_decode($matches[1], true, flags: JSON_THROW_ON_ERROR)['agent_auth'];
+    expect($metadata['register_uri'])->toBe('https://faltou.pt/api/agent/register');
+    $this->postJson(parse_url($metadata['register_uri'], PHP_URL_PATH), ['type' => $metadata['identity_types_supported'][0]])
+        ->assertOk()->assertJsonStructure(['access_token', 'expires_in']);
 });
