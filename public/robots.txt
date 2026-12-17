@@ -14,3 +14,4 @@ Disallow: /api/comments
 Disallow: /api/reports
 
 Sitemap: https://faltou.pt/sitemap.xml
+Agentmap: https://faltou.pt/.well-known/ai-catalog.json

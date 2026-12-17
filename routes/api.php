@@ -2,7 +2,9 @@
 
 use App\Http\Controllers\OutageCommentController;
 use App\Http\Controllers\OutageReportController;
+use App\Mcp\AgentAccess;
 use App\Mcp\FaltouServer;
+use App\Mcp\OutageAgent;
 use App\Models\OutageReport;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -25,3 +27,8 @@ Route::get('/summary', function (Request $request) {
     return response()->json(OutageReport::summary($data->validated()['locality'] ?? null))
         ->header('Cache-Control', 'no-store');
 })->middleware('throttle:60,1');
+
+Route::post('/a2a', [OutageAgent::class, 'handle'])->middleware('throttle:60,1');
+
+Route::post('/agent/register', [AgentAccess::class, 'register'])->middleware('throttle:10,1');
+Route::post('/agent/summaries', [AgentAccess::class, 'summaries'])->middleware('throttle:12,1');

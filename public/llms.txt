@@ -23,3 +23,6 @@
 - [Catálogo da API](https://faltou.pt/.well-known/api-catalog)
 - [Cartão do servidor MCP](https://faltou.pt/.well-known/mcp/server-card.json)
 - [Instruções para consultar avisos](https://faltou.pt/.well-known/agent-skills/consultar-avisos/SKILL.md)
+- [Agente A2A](https://faltou.pt/.well-known/agent-card.json) — SendMessage com Portugal ou o nome exato de uma localidade.
+- [Catálogo ARD](https://faltou.pt/.well-known/ai-catalog.json)
+- [Registo anónimo para consultar até cinco localidades em conjunto](https://faltou.pt/auth.md)

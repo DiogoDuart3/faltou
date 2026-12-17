@@ -44,6 +44,7 @@
     <link rel="apple-touch-icon" href="{{ asset('images/icon.png') }}">
     <link rel="manifest" href="{{ asset('manifest.json') }}">
 
+    <link rel="ai-catalog" type="application/json" href="{{ url('/.well-known/ai-catalog.json') }}">
     <meta name="agent:instructions" content="Pesquisa de páginas por palavras-chave">
     <meta name="agent:endpoint" content="{{ url('/.well-known/search') }}?q={query}">
     <meta name="agent:method" content="GET">

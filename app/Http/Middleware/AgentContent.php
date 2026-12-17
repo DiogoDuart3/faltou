@@ -15,10 +15,12 @@ class AgentContent
         $response = $next($request);
         $response->setVary('Accept', false);
         foreach ([
+            '/.well-known/ai-catalog.json' => 'ai-catalog',
             '/.well-known/api-catalog' => 'api-catalog',
             '/openapi.json' => 'service-desc',
             '/.well-known/mcp/server-card.json' => 'service-desc',
             '/.well-known/search' => 'search',
+            '/auth.md' => 'agent-auth',
             '/llms.txt' => 'service-doc',
             '/sitemap.xml' => 'sitemap',
         ] as $path => $rel) {

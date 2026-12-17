@@ -84,3 +84,9 @@ Execute `php artisan test` e `node --test tests/JS/*.mjs` para validar a API, o 
 ## 📄 License
 
 This project is open-sourced software licensed under the [MIT license](LICENSE).
+
+### Consulta A2A e várias localidades
+
+O [cartão A2A](https://faltou.pt/.well-known/agent-card.json) descreve a interface JSON-RPC 1.0 em `POST /api/a2a`. Envie `A2A-Version: 1.0` e uma mensagem de texto com o nome exato da localidade ou com «Portugal». A resposta imediata inclui os totais em `result.message.metadata.summary`.
+
+O [catálogo ARD](https://faltou.pt/.well-known/ai-catalog.json) reúne os descritores públicos. O [auth.md](https://faltou.pt/auth.md) documenta como obter uma credencial anónima de leitura de 15 minutos para consultar até cinco localidades por pedido. As consultas individuais, MCP e A2A continuam públicas.
