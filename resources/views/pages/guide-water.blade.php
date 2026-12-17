@@ -55,7 +55,12 @@
 @section('guide-icon', 'droplet')
 @section('guide-tone', 'river')
 @section('guide-heading', 'O que fazer quando falta a água?')
-@section('guide-lead', 'Dicas essenciais para lidar com cortes de abastecimento.')
+@section('guide-lead', 'Veja se o problema é só em sua casa e saiba a quem ligar.')
+
+@section('guide-actions')
+        <a href="{{ url('/contactos') }}#agua" class="btn btn-water"><x-icon name="phone" /> Contactos da água</a>
+        <a href="#regresso" class="btn btn-secondary">Quando a água voltar</a>
+@endsection
 
 @section('guide-body')
     <div class="guide-step">
@@ -71,7 +76,7 @@
         <div>
             <h2>Contacte a sua autarquia ou SMAS</h2>
             <p>O abastecimento de água é geralmente gerido pelos serviços municipalizados (SMAS) ou pela câmara municipal. Eles saberão informar se é uma rotura conhecida.</p>
-            <a href="{{ url('/contactos') }}" class="btn btn-secondary mt-5">
+            <a href="{{ url('/contactos') }}#agua" class="btn btn-secondary mt-5">
                 <x-icon name="phone" :size="16" /> Ver contactos de água
             </a>
         </div>
@@ -81,20 +86,20 @@
         <span class="guide-step-number">3</span>
         <div>
             <h2>Avise os vizinhos</h2>
-            <p>Um corte de água afeta a higiene e a alimentação de todos. Reporte no <strong>Faltou</strong> para que outros saibam que não é um problema isolado da canalização deles.</p>
+            <p>Partilhe a falta de água no <strong>Faltou</strong>. O aviso ajuda os vizinhos, mas não chega à empresa da água.</p>
             <a href="{{ url('/falta-agua') }}" class="btn btn-water mt-5">
                 <x-icon name="droplet" :size="16" /> Reportar falta de água
             </a>
         </div>
     </div>
 
-    <div class="callout callout-river">
-        <h3 class="flex items-center gap-2"><x-icon name="info" :size="18" /> Quando a água voltar</h3>
+    <div id="regresso" class="callout callout-river">
+        <h2 class="flex items-center gap-2"><x-icon name="info" :size="18" /> Quando a água voltar</h2>
         <p>É normal que a água saia com ar (esbranquiçada) ou com sedimentos (acastanhada) após um corte. <strong>Deixe a água correr</strong> durante alguns minutos na torneira mais próxima do contador até ficar transparente antes de a usar para beber ou cozinhar.</p>
     </div>
 
     <div>
-        <h2>Links úteis</h2>
+        <h2>Sites úteis</h2>
         <div class="mt-4 grid gap-2 text-base">
             <a href="https://www.epal.pt/" target="_blank" rel="noopener noreferrer" class="link-row">
                 <span><span class="block">EPAL</span><span class="block text-sm font-normal text-muted">Lisboa e Vale do Tejo.</span></span>

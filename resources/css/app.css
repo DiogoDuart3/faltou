@@ -1,21 +1,35 @@
-@import 'tailwindcss';
+@import 'tailwindcss' source(none);
+@import 'leaflet/dist/leaflet.css';
+@import 'leaflet.markercluster/dist/MarkerCluster.css';
+@import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
+@import './home.css';
+@import './report.css';
+@import './guides.css';
+
+@font-face {
+    font-family: Inter;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
 @source '../**/*.js';
 
 @theme {
+    --text-sm: 1rem;
+    --text-xs: .9rem;
     --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif, 'Apple Color Emoji',
         'Segoe UI Emoji';
     --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
 
     /* Neutrals */
-    --color-porcelain: #f6f6f3;
-    --color-stone: #eeede8;
+    --color-porcelain: #f5f6f8;
+    --color-stone: #edf0f3;
     --color-ink: #15171c;
-    --color-muted: #5d6270;
-    --color-line: #e3e2dc;
+    --color-muted: #4a5260;
+    --color-line: #d7dce2;
 
     /* Accents */
     --color-ember: #e8590c;
@@ -597,9 +611,9 @@
     }
 
     .leaflet-bar a {
-        width: 40px !important;
-        height: 40px !important;
-        line-height: 40px !important;
+        width: 44px !important;
+        height: 44px !important;
+        line-height: 44px !important;
         color: var(--color-ink) !important;
     }
 

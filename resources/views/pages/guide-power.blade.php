@@ -55,7 +55,12 @@
 @section('guide-icon', 'zap')
 @section('guide-tone', 'ember')
 @section('guide-heading', 'O que fazer quando falta a luz?')
-@section('guide-lead', 'Um guia rápido para manter a segurança e reportar avarias.')
+@section('guide-lead', 'Veja se a falha afeta os vizinhos e saiba como comunicar a avaria.')
+
+@section('guide-actions')
+        <a href="tel:800506506" class="btn btn-power"><x-icon name="phone" /> E-Redes · 800 506 506</a>
+        <a href="#seguranca" class="btn btn-secondary">Dicas de segurança</a>
+@endsection
 
 @section('guide-body')
     <div class="guide-step">
@@ -69,7 +74,7 @@
     <div class="guide-step">
         <span class="guide-step-number">2</span>
         <div>
-            <h2>Olhe lá para fora</h2>
+            <h2>Verifique se há luz na rua</h2>
             <p>Se o quadro está ligado mas não tem luz, veja se a iluminação pública ou os vizinhos têm eletricidade. Se estiver tudo às escuras, é provável que seja uma avaria na rede de distribuição.</p>
         </div>
     </div>
@@ -77,16 +82,16 @@
     <div class="guide-step">
         <span class="guide-step-number">3</span>
         <div>
-            <h2>Reporte à comunidade</h2>
-            <p>Use o <strong>Faltou</strong> para avisar os seus vizinhos. Mesmo que não saiba a causa, marcar a localização ajuda outros a perceberem a dimensão do problema.</p>
+            <h2>Avise os vizinhos</h2>
+            <p>Marque a falha no <strong>Faltou</strong>, mesmo que não saiba a causa. O aviso ajuda os vizinhos, mas não chega à E-Redes.</p>
             <a href="{{ url('/falta-eletricidade') }}" class="btn btn-power mt-5">
                 <x-icon name="zap" :size="16" /> Reportar falha de luz
             </a>
         </div>
     </div>
 
-    <div class="callout callout-sand">
-        <h3 class="flex items-center gap-2"><x-icon name="alert" :size="18" /> Dicas de segurança</h3>
+    <div id="seguranca" class="callout callout-sand">
+        <h2 class="flex items-center gap-2"><x-icon name="alert" :size="18" /> Dicas de segurança</h2>
         <ul>
             <li>Não abra o frigorífico desnecessariamente para manter o frio.</li>
             <li>Desligue aparelhos sensíveis (computadores, televisões) das tomadas para evitar danos quando a energia voltar (picos de tensão).</li>
@@ -95,7 +100,7 @@
     </div>
 
     <div>
-        <h2>Links úteis</h2>
+        <h2>Sites úteis</h2>
         <div class="mt-4 grid gap-2 text-base">
             <a href="https://www.e-redes.pt/pt-pt/interrupcoes-de-energia" target="_blank" rel="noopener noreferrer" class="link-row">
                 <span><span class="block">E-Redes: Reportar Avarias</span><span class="block text-sm font-normal text-muted">Página oficial do operador de rede.</span></span>

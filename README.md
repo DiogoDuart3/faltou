@@ -58,11 +58,28 @@
 O **Faltou** é uma rede comunitária de alertas de falhas de luz e água em Portugal. 
 
 ### Como funciona?
-1. **Localização**: Autorize o GPS ou marque manualmente no mapa.
+1. **Localização**: Escolha o concelho, use o GPS ou marque o local no mapa.
 2. **Aviso Rápido**: Partilhe o que faltou (eletricidade ou água).
 3. **Comunidade**: Os alertas ficam visíveis durante 24 horas para dar contexto a quem está por perto.
 
-Criado para funcionar em redes fracas, o sistema utiliza dados locais e mapas leves para garantir que a informação chega a quem precisa, mesmo em situações críticas.
+## Utilização sem internet
+
+A primeira visita requer HTTPS (ou localhost) e os ficheiros de produção de `npm run build`. O service worker guarda as oito páginas, o tipo de letra e os recursos locais. Mantenha `/build/manifest.json` acessível. Os mapas de ruas e a pesquisa inversa de endereços necessitam de rede. A escolha de concelho funciona sem GPS nem rede.
+
+Os envios ficam no armazenamento local do navegador até haver ligação e o site estar aberto. Expiram 24 horas após a criação. Antes de ativar esta versão no servidor, execute `php artisan migrate --force` para criar os identificadores únicos de envio. O ponto azul no mapa inicial é privado. Ao publicar um aviso, o ponto escolhido e o texto são públicos.
+
+Os nomes e distritos em [concelhos.json](resources/js/concelhos.json) foram adaptados de [Open Admin Data](https://github.com/open-admin-data/portugal-administrative-divisions). Os 308 pontos de referência aproximados provêm dos registos ADM2 de [GeoNames Portugal](https://download.geonames.org/export/dump/PT.zip), cruzados pelo nome e região. Dados sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Consulta por agentes
+
+Adicione o servidor MCP em `https://faltou.pt/api/mcp` com transporte Streamable HTTP, sem credenciais. A ferramenta de leitura `consultar_avisos` aceita `{"locality":"Lisboa"}` ou `{}` para Portugal. Devolve contagens comunitárias das últimas 24 horas e hora da consulta. Os navegadores com WebMCP podem usar a mesma consulta.
+
+- `GET /api/summary?locality=Lisboa` devolve o resumo em JSON. O nome da localidade deve corresponder ao registo.
+- `GET /.well-known/search?q=agua` pesquisa os títulos e descrições das páginas públicas.
+- As páginas aceitam `Accept: text/markdown`. Na CDN, respeite `Vary: Accept` e encaminhe `/.well-known/` para o Laravel, incluindo as extensões JSON e Markdown.
+- A descoberta começa em `/llms.txt`, `/.well-known/api-catalog` e `/.well-known/mcp/server-card.json`.
+
+Execute `php artisan test` e `node --test tests/JS/*.mjs` para validar a API, o protocolo MCP, a fila de envios e o controlo de localização.
 
 ## 📄 License
 

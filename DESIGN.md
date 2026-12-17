@@ -47,6 +47,10 @@ Leve: sem JS/CSS de bibliotecas novas, sem imagens decorativas (redes fracas).
 - 2026-11-17 — Desktop: os dois botões de reportar vivem no cabeçalho; no início só aparecem as contagens — evita dois pares de botões iguais lado a lado.
 - 2026-11-17 — Service worker: páginas passam a network-first (cache só como fallback offline) — o cache-first mostrava HTML antigo depois de cada deploy.
 
+- 2026-12-17 — A página inicial dá prioridade a publicar, procurar por localidade e consultar a lista. A posição no mapa é opcional e separada da publicação.
+- 2026-12-17 — O controlo A+ amplia a letra em 25% e guarda a preferência. O contraste, os alvos de toque e a navegação por teclado aplicam-se a todo o site.
+- 2026-12-17 — Sem ligação, os formulários aceitam o concelho e a fila distingue envios pendentes de dados publicados. Os guias e contactos ficam disponíveis após instalação.
+
 ## Open questions
 - "Never like" e referências foram assumidos, não confirmados.
 - Tema escuro faria sentido (uso à noite, sem luz) — fora do âmbito por agora (assumed).

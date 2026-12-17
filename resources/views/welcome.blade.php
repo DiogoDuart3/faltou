@@ -6,8 +6,6 @@
     'Partilha avisos de falta de eletricidade e água com localização rápida e visibilidade por 24 horas.'
 )
 
-@include('partials.leaflet')
-
 @push('schema')
     <script type="application/ld+json">
     {
@@ -20,84 +18,61 @@
 @endpush
 
 @section('content')
-    {{-- Status + report + live map --}}
-    <section class="container-page pt-5 sm:pt-8 lg:pt-10">
-        <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
-            <div>
-                <h1 class="text-[1.75rem] leading-tight font-semibold tracking-tight sm:text-4xl">
-                    Faltou a luz ou a água?
-                </h1>
-                <p class="mt-2 flex items-center gap-2.5 text-muted">
-                    <span class="live-dot shrink-0"></span>
-                    <span>
-                        <strong class="font-semibold text-ink tabular-nums" data-report-count="all">0</strong>
-                        avisos ativos nas últimas 24h
-                    </span>
-                </p>
-            </div>
-
-            {{-- Desktop: the header already carries both report buttons, so only the counts show here --}}
-            <div class="hidden shrink-0 items-center gap-2 lg:flex">
-                <span class="pill pill-ember !px-3 !py-1.5 !text-sm">
-                    <x-icon name="zap" :size="14" /> <span class="tabular-nums" data-report-count="power">0</span> de luz
-                </span>
-                <span class="pill pill-river !px-3 !py-1.5 !text-sm">
-                    <x-icon name="droplet" :size="14" /> <span class="tabular-nums" data-report-count="water">0</span> de água
-                </span>
-            </div>
-
-            <div id="reportar" class="grid scroll-mt-24 grid-cols-2 gap-3 lg:hidden">
-                <a href="{{ url('/falta-eletricidade') }}" class="report-cta report-cta-power">
-                    <x-icon name="zap" :size="24" class="shrink-0" />
-                    <span class="min-w-0 leading-tight">
-                        <span class="block font-semibold">Falta luz</span>
-                        <span class="mt-0.5 block text-xs font-normal text-white/85">
-                            <span class="tabular-nums" data-report-count="power">0</span> avisos ativos
-                        </span>
-                    </span>
+    <section class="container-page home-start" aria-labelledby="home-title">
+        <h1 id="home-title">Faltou a luz ou a água?</h1>
+        <p>Avise os seus vizinhos ou consulte os avisos da sua zona.</p>
+        <div class="report-actions">
+            @foreach ([
+                ['power', 'eletricidade', 'zap', 'Falta de luz'],
+                ['water', 'agua', 'droplet', 'Falta de água'],
+            ] as [$type, $slug, $icon, $label])
+                <a class="report-cta report-cta-{{ $type }}" href="{{ url('/falta-'.$slug) }}">
+                    <span class="action-icon"><x-icon :name="$icon" :size="30" /></span>
+                    <span><strong>{{ $label }}</strong><span>Publicar aviso</span></span>
+                    <x-icon name="arrow-right" :size="26" class="ml-auto shrink-0" />
                 </a>
-                <a href="{{ url('/falta-agua') }}" class="report-cta report-cta-water">
-                    <x-icon name="droplet" :size="24" class="shrink-0" />
-                    <span class="min-w-0 leading-tight">
-                        <span class="block font-semibold">Falta água</span>
-                        <span class="mt-0.5 block text-xs font-normal text-white/85">
-                            <span class="tabular-nums" data-report-count="water">0</span> avisos ativos
-                        </span>
-                    </span>
-                </a>
+            @endforeach
+        </div>
+    </section>
+
+    <section id="mapa" class="container-page community" aria-labelledby="avisos-recentes">
+        <div class="community-heading">
+            <h2 id="avisos-recentes">Avisos das últimas 24 horas</h2>
+            <span class="freshness" role="status" data-freshness>A consultar avisos…</span>
+        </div>
+        <div class="community-panel">
+            <div class="report-browser">
+                <label for="zona" class="font-semibold">Procurar por localidade</label>
+                <div class="search-field">
+                    <x-icon name="map-pin" :size="21" />
+                    <input type="search" id="zona" data-zone placeholder="Ex. Coimbra" autocomplete="off">
+                </div>
+                <div class="tabs tabs-full" role="group" aria-label="Filtrar por serviço">
+                    @foreach (['all' => 'Todos', 'power' => 'Luz', 'water' => 'Água'] as $type => $label)
+                        <button type="button" class="tab" aria-pressed="{{ $type === 'all' ? 'true' : 'false' }}" data-feed-filter="{{ $type }}">
+                            {{ $label }} <span data-report-count="{{ $type }}">–</span>
+                        </button>
+                    @endforeach
+                </div>
+                <div class="report-results" data-report-feed aria-live="polite">
+                    <noscript>Ative o JavaScript para ver a lista ou consulte o <a class="underline" href="/api/summary">resumo nacional</a>.</noscript>
+                    <div class="skeleton"></div>
+                </div>
+            </div>
+            <div class="home-map">
+                <div class="map map--xl" data-report-map data-map-scope="all" aria-label="Mapa de avisos">A carregar mapa…</div>
+                <button class="btn btn-secondary" type="button" data-locate aria-describedby="gps-feedback">
+                    <x-icon name="locate" class="shrink-0" /> A minha localização
+                </button>
+                <button class="btn btn-secondary" type="button" data-map-reset hidden>Voltar à vista geral</button>
+                <div class="map-legend">
+                    <span class="legend-item"><span class="legend-dot legend-power"></span> Luz</span>
+                    <span class="legend-item"><span class="legend-dot legend-water"></span> Água</span>
+                </div>
             </div>
         </div>
-
-        <div id="mapa" class="mt-5 grid grid-cols-1 scroll-mt-20 gap-4 lg:mt-6 lg:h-[34rem] lg:grid-cols-[1.6fr_1fr]">
-            <div class="flex min-h-0 flex-col gap-2">
-                <div class="map-shell min-h-0 flex-1">
-                    <div class="map map--xl" data-report-map data-map-scope="all">A carregar mapa...</div>
-                </div>
-                <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-                    <div class="map-legend">
-                        <span class="legend-item"><span class="legend-dot legend-power"></span> Eletricidade</span>
-                        <span class="legend-item"><span class="legend-dot legend-water"></span> Água</span>
-                    </div>
-                    <p class="text-xs text-muted">Toque num ponto para ver detalhes.</p>
-                </div>
-            </div>
-
-            <section class="card flex min-h-0 flex-col !p-0" aria-labelledby="avisos-recentes">
-                <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-line px-4 py-3">
-                    <h2 id="avisos-recentes" class="text-base font-semibold">Avisos recentes</h2>
-                    <div class="tabs" role="tablist" aria-label="Filtrar avisos">
-                        <button type="button" class="tab" role="tab" aria-selected="true" data-feed-filter="all">Todos</button>
-                        <button type="button" class="tab" role="tab" aria-selected="false" data-feed-filter="power">Luz</button>
-                        <button type="button" class="tab" role="tab" aria-selected="false" data-feed-filter="water">Água</button>
-                    </div>
-                </div>
-                <div class="min-h-0 flex-1 space-y-2 overflow-y-auto p-3 max-lg:max-h-[26rem]" data-report-feed>
-                    <div class="skeleton"></div>
-                    <div class="skeleton"></div>
-                    <div class="skeleton"></div>
-                </div>
-            </section>
-        </div>
+        <p id="gps-feedback" data-location-feedback role="status"></p>
+        <p class="mt-3 text-sm text-muted">Os avisos são da comunidade. Para comunicar uma avaria ao fornecedor, consulte os <a class="font-semibold underline" href="/contactos">contactos de avaria</a>.</p>
     </section>
 
     {{-- Emergency strip --}}
@@ -114,7 +89,7 @@
                     </p>
                 </div>
             </div>
-            <div class="grid shrink-0 grid-cols-2 gap-2 sm:flex">
+            <div class="grid shrink-0 gap-2 sm:flex">
                 <a href="tel:800506506" class="btn bg-white text-ink tabular-nums hover:bg-white/90">
                     <x-icon name="phone" :size="16" /> 800 506 506
                 </a>
@@ -128,7 +103,7 @@
         <h2 class="text-xl font-semibold sm:text-2xl">Como funciona</h2>
         <ol class="mt-4 grid gap-3 md:grid-cols-3 md:gap-4">
             @foreach ([
-                ['title' => 'Indique onde', 'text' => 'Use o GPS ou toque no mapa. Se o GPS falhar, pode escrever as coordenadas à mão.'],
+                ['title' => 'Indique onde', 'text' => 'Escolha o concelho, use a sua localização ou toque no mapa.'],
                 ['title' => 'Publique o aviso', 'text' => 'Uma frase curta chega. O aviso fica visível durante 24 horas para quem está por perto.'],
                 ['title' => 'Acompanhe a zona', 'text' => 'Veja outros avisos, deixe comentários e avise quando o serviço for restabelecido.'],
             ] as $i => $step)

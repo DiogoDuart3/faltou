@@ -1,0 +1,28 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "Faltou — avisos comunitários", "version": "1.0.0"},
+  "paths": {
+    "/api/summary": {
+      "get": {
+        "operationId": "consultarAvisos",
+        "summary": "Contagens não oficiais das últimas 24 horas em Portugal",
+        "parameters": [{"name": "locality", "in": "query", "description": "Nome exato da localidade", "schema": {"type": "string", "minLength": 1, "maxLength": 120}}],
+        "responses": {
+          "200": {"description": "Avisos publicados", "content": {"application/json": {"schema": {
+            "type": "object",
+            "required": ["as_of", "hours", "power", "water", "notice"],
+            "properties": {
+              "as_of": {"type": "string", "format": "date-time"},
+              "hours": {"type": "integer", "const": 24},
+              "power": {"type": "integer"},
+              "water": {"type": "integer"},
+              "notice": {"type": "string"}
+            }
+          }}}},
+          "422": {"description": "Localidade inválida"},
+          "429": {"description": "Limite de pedidos atingido"}
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,123 @@
+.guide-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-top: 1.25rem;
+}
+
+.guide-actions .btn, .guide-content .btn, .guide-related .btn {
+    min-height: 3.125rem;
+    white-space: normal;
+}
+
+.guide-content .prose-guide {
+    color: var(--color-ink);
+    font-size: 1.125rem;
+    line-height: 1.65;
+}
+
+.guide-content :is(.text-sm, .text-xs, .card-subtitle, .field-hint, .call-row-action),
+.guide-content .link-row, .guide-related .link-row {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.guide-content, .guide-head, .guide-related {
+    overflow-wrap: anywhere;
+}
+
+.guide-content .guide-step + .guide-step {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line);
+}
+
+.guide-content .guide-step-number {
+    width: 2rem;
+    height: 2rem;
+    font-size: 1rem;
+}
+
+.guide-content .call-row {
+    flex-wrap: wrap;
+    gap: .75rem;
+    padding: 1rem;
+}
+
+.guide-content .call-row > span:first-child {
+    flex: 1 1 10rem;
+}
+
+.guide-content .call-row-number {
+    font-size: 1.5rem;
+    white-space: nowrap;
+}
+
+.guide-content .call-row-action {
+    justify-content: center;
+    min-height: 3rem;
+}
+
+.guide-content [data-checklist] label {
+    min-height: 3.25rem;
+}
+
+.guide-content [data-checklist-item] {
+    width: 1.5rem;
+    height: 1.5rem;
+    accent-color: var(--color-success);
+}
+
+.guide-content [data-checklist] label:has(:checked) {
+    background-color: var(--color-porcelain);
+    font-weight: 600;
+}
+
+html[data-online='false'] .guide-content a[target='_blank'] {
+    flex-wrap: wrap;
+}
+
+html[data-online='false'] .guide-content a[target='_blank']::after {
+    content: 'Requer internet';
+    flex-basis: 100%;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+@media (max-width: 32rem) {
+    .guide-head .icon-tile {
+        display: none;
+    }
+
+    .guide-actions .btn {
+        flex: 1 1 auto;
+    }
+
+    .guide-content .call-row-action {
+        width: 100%;
+    }
+}
+
+@media print {
+    body:has(.guide-content) {
+        background: white;
+        color: black;
+    }
+
+    body:has(.guide-content) :is(header, footer, nav, .offline-banner, .guide-related, .call-row-action, [data-outbox]),
+    .guide-content .btn:not([href^='tel:']) {
+        display: none;
+    }
+
+    .guide-content > div {
+        display: block;
+    }
+
+    .guide-content :is(.guide-step, .card, .call-row, .callout) {
+        break-inside: avoid;
+        box-shadow: none;
+    }
+
+    .guide-content aside {
+        margin-top: 1rem;
+    }
+}

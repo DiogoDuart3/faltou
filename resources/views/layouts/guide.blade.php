@@ -14,12 +14,13 @@
 @endphp
 
 @section('content')
-    <section class="border-b border-line bg-white">
+    <section id="inicio-guia" class="guide-head border-b border-line bg-white">
         <div class="container-page max-w-5xl pt-4 pb-6 sm:pt-6 sm:pb-10">
-            <nav class="flex items-center gap-1 text-sm text-muted" aria-label="Navegação estrutural">
-                <a href="{{ url('/') }}" class="inline-flex min-h-11 items-center hover:text-ink">Início</a>
+            <nav class="flex flex-wrap items-center gap-1 text-muted" aria-label="Navegação estrutural">
+                <a href="{{ url('/') }}" class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink">Início</a>
                 <x-icon name="chevron-right" :size="14" />
                 <span>@yield('guide-section', 'Guias')</span>
+                <button class="btn btn-secondary ml-auto" type="button" data-guide-print hidden>Imprimir</button>
             </nav>
             <div class="mt-2 flex items-start gap-3 sm:mt-4 sm:gap-4">
                 <span class="icon-tile {{ $guideTone ? 'icon-tile-' . $guideTone : '' }} sm:!h-12 sm:!w-12">
@@ -32,24 +33,32 @@
                     <p class="mt-2 max-w-2xl text-base text-muted sm:text-lg">@yield('guide-lead')</p>
                 </div>
             </div>
+            <nav aria-label="Acesso rápido" class="guide-actions">
+                @yield('guide-actions')
+            </nav>
         </div>
     </section>
 
-    <section class="container-page max-w-5xl py-6 sm:py-10">
+    <section class="guide-content container-page max-w-5xl py-6 sm:py-10">
         <div class="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-10">
             <article class="prose-guide min-w-0">
                 @yield('guide-body')
             </article>
 
-            <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start">
+            <aside class="space-y-4 lg:self-start" aria-label="Informação complementar">
                 @yield('guide-aside')
             </aside>
         </div>
     </section>
 
-    <section class="border-t border-line bg-white">
+    <section class="guide-related border-t border-line bg-white">
         <div class="container-page max-w-5xl py-8 sm:py-10">
-            <h2 class="text-lg font-semibold">Continue a ler</h2>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="text-xl font-semibold">Mais ajuda</h2>
+                <a class="btn btn-secondary" href="#inicio-guia">
+                    <x-icon name="chevron-down" class="rotate-180" /> Voltar ao início
+                </a>
+            </div>
             <div class="mt-3 grid gap-2 sm:grid-cols-2 sm:gap-3">
                 @foreach (array_slice($otherGuides, 0, 4) as $guide)
                     <a href="{{ url($guide['url']) }}" class="link-row">
@@ -66,3 +75,13 @@
         </div>
     </section>
 @endsection
+
+@push('scripts')
+    <script>
+        const guidePrint = document.querySelector('[data-guide-print]');
+        if (typeof window.print === 'function') {
+            guidePrint.hidden = false;
+            guidePrint.addEventListener('click', () => window.print());
+        }
+    </script>
+@endpush

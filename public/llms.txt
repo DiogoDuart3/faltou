@@ -1,0 +1,25 @@
+# Faltou
+
+> Avisos comunitários de falhas de luz e água em Portugal. Os avisos duram 24 horas. Não representam confirmação oficial. Zero avisos não significa que o serviço esteja disponível.
+
+## Consulta pública
+
+- [Resumo nacional](https://faltou.pt/api/summary) — power indica luz e water indica água. Filtre pelo nome exato com ?locality=Lisboa.
+- [OpenAPI](https://faltou.pt/openapi.json)
+- [Servidor MCP](https://faltou.pt/api/mcp) — Streamable HTTP, sem autenticação, só leitura. Ferramenta consultar_avisos com locality opcional.
+- [Mapa e lista](https://faltou.pt/)
+
+## Ajuda em Markdown ou HTML
+
+- [Contactos](https://faltou.pt/contactos)
+- [Sem luz](https://faltou.pt/guia-falta-eletricidade)
+- [Sem água](https://faltou.pt/guia-falta-agua)
+- [Kit de emergência](https://faltou.pt/guia-kit-emergencia)
+- [Indemnização](https://faltou.pt/guia-indemnizacao)
+
+## Descoberta
+
+- [Pesquisar páginas](https://faltou.pt/.well-known/search?q=eletricidade) — substitua o valor de q pelas palavras a procurar.
+- [Catálogo da API](https://faltou.pt/.well-known/api-catalog)
+- [Cartão do servidor MCP](https://faltou.pt/.well-known/mcp/server-card.json)
+- [Instruções para consultar avisos](https://faltou.pt/.well-known/agent-skills/consultar-avisos/SKILL.md)

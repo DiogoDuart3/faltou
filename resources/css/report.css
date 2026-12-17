@@ -1,0 +1,72 @@
+@layer components {
+    [data-outage-page] :is(.field-label, .form-status, .choice, .location-status, .btn, .tab, summary) {
+        font-size: 1rem;
+    }
+
+    [data-outage-page] .step-title {
+        font-size: 1.2rem;
+        line-height: 1.35;
+    }
+
+    [data-outage-page] .step-number {
+        width: 2rem;
+        height: 2rem;
+        font-size: 1rem;
+    }
+
+    [data-outage-page] :is(.input, .choice, .btn, .tab) {
+        min-width: 0;
+        min-height: 3.125rem;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    [data-outage-page] :is(.input, .btn-secondary, .choice:not(:has(input:checked))) {
+        border-color: var(--color-muted);
+    }
+
+    [data-outage-page] :is(.input:focus, .choice:has(input:focus-visible)) {
+        outline: 3px solid var(--color-ink);
+        outline-offset: 3px;
+    }
+
+    [data-outage-page] .field-label {
+        gap: 0.4rem;
+        flex-wrap: wrap;
+    }
+
+    [data-outage-page] .tab {
+        flex: 1 1 auto;
+        padding-inline: 0.35rem;
+    }
+
+    [data-outage-page] .input::placeholder {
+        color: var(--color-muted);
+    }
+
+    [data-outage-page] select {
+        text-overflow: ellipsis;
+    }
+
+    [data-outage-page] .location-status:has(.is-error) {
+        color: var(--color-danger);
+        border-color: currentColor;
+    }
+
+    .report-locate, .report-help-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.625rem;
+    }
+
+    :is(.report-locate, .report-help-actions) > .btn {
+        flex: 1 0 auto;
+        max-width: 100%;
+    }
+
+    @media (max-height: 36rem) {
+        [data-outage-page] .sticky-submit {
+            position: static;
+        }
+    }
+}

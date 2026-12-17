@@ -44,8 +44,16 @@
     <link rel="apple-touch-icon" href="{{ asset('images/icon.png') }}">
     <link rel="manifest" href="{{ asset('manifest.json') }}">
 
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap" rel="stylesheet" />
+    <meta name="agent:instructions" content="Pesquisa de páginas por palavras-chave">
+    <meta name="agent:endpoint" content="{{ url('/.well-known/search') }}?q={query}">
+    <meta name="agent:method" content="GET">
+    <meta name="agent:documentation" content="https://developers.cloudflare.com/ai-search/how-to/search-for-agents/">
+    <script>
+        try {
+            if (localStorage.getItem('faltou:large') === 'true') document.documentElement.dataset.large = 'true';
+        } catch {}
+        document.documentElement.dataset.online = String(navigator.onLine);
+    </script>
 
     <script>
         !function (t, e) { var o, n, p, r; e.__SV || (window.posthog && window.posthog.__loaded) || (window.posthog = e, e._i = [], e.init = function (i, s, a) { function g(t, e) { var o = e.split("."); 2 == o.length && (t = t[o[0]], e = o[1]), t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } } (p = t.createElement("script")).type = "text/javascript", p.crossOrigin = "anonymous", p.async = !0, p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js", (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r); var u = e; for (void 0 !== a ? u = e[a] = [] : a = "posthog", u.people = u.people || [], u.toString = function (t) { var e = "posthog"; return "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e }, u.people.toString = function () { return u.toString(1) + ".people (stub)" }, o = "init rs ls bi ns us ts ss capture calculateEventProperties vs register register_once register_for_session unregister unregister_for_session gs getFeatureFlag getFeatureFlagPayload getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty fs ds createPersonProfile ps Qr opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing hs debug O cs getPageViewId captureTraceFeedback captureTraceMetric Kr".split(" "), n = 0; n < o.length; n++)g(u, o[n]); e._i.push([i, s, a]) }, e.__SV = 1) }(document, window.posthog || []);
@@ -81,18 +89,18 @@
         Saltar para o conteúdo
     </a>
 
-    <header class="sticky top-0 z-50 border-b border-line/80 bg-porcelain/90 backdrop-blur-md">
-        <div class="container-page flex h-14 items-center justify-between gap-3 lg:h-16">
+    <header class="sticky top-0 z-50 border-b border-line/80 bg-white">
+        <div class="container-page site-bar">
             <a href="{{ url('/') }}" class="flex min-h-11 items-center gap-2.5" aria-label="Faltou — início">
                 <img src="{{ asset('images/icon.png') }}" alt="" width="36" height="36" class="h-8 w-8 rounded-xl object-cover lg:h-9 lg:w-9">
                 <span class="leading-none">
-                    <span class="block text-[17px] font-semibold tracking-tight">Faltou</span>
+                    <span class="block brand-name">Faltou</span>
                     <span class="mt-0.5 hidden text-[11px] font-medium text-muted sm:block">Falhas de luz e água em Portugal</span>
                 </span>
             </a>
 
             <nav class="hidden items-center gap-1 lg:flex" aria-label="Principal">
-                <a class="nav-link" href="{{ url('/') }}" @if (request()->is('/')) aria-current="page" @endif>Mapa ao vivo</a>
+                <a class="nav-link" href="{{ url('/') }}" @if (request()->is('/')) aria-current="page" @endif>Avisos</a>
                 <details class="group relative" data-dropdown>
                     <summary class="nav-link flex cursor-pointer list-none items-center gap-1 [&::-webkit-details-marker]:hidden"
                         @if ($isGuide) aria-current="page" @endif>
@@ -115,9 +123,13 @@
             </nav>
 
             <div class="flex items-center gap-2">
+                <button class="btn btn-secondary text-size" type="button" data-size aria-pressed="false" aria-label="Letra maior">
+                    <span aria-hidden="true">A+</span><span class="hidden sm:inline">Letra maior</span>
+                </button>
                 <a class="btn btn-secondary lg:hidden" href="{{ url('/contactos') }}">
                     <x-icon name="phone" :size="16" /> Contactos
                 </a>
+                @unless(request()->is('/'))
                 <a class="btn btn-power hidden lg:inline-flex" href="{{ url('/falta-eletricidade') }}"
                     @if (request()->is('falta-eletricidade')) aria-current="page" @endif>
                     <x-icon name="zap" :size="16" /> Falta luz
@@ -126,6 +138,7 @@
                     @if (request()->is('falta-agua')) aria-current="page" @endif>
                     <x-icon name="droplet" :size="16" /> Falta água
                 </a>
+                @endunless
             </div>
         </div>
     </header>
@@ -133,9 +146,11 @@
     <div class="offline-banner" role="status">
         <div class="container-page flex items-start gap-2 py-2.5">
             <x-icon name="wifi" :size="16" class="mt-0.5 shrink-0" />
-            <span>Sem ligação à internet. Pode reportar na mesma: o aviso fica guardado e é enviado quando a rede voltar.</span>
+            <span>Sem internet. Pode consultar os guias e guardar avisos. Reabra o site com ligação para os enviar.</span>
         </div>
     </div>
+
+    <div class="container-page outbox" role="status" data-outbox hidden></div>
 
     <main id="conteudo">
         @yield('content')
@@ -162,7 +177,7 @@
                 <ul>
                     <li><a class="footer-link" href="{{ url('/falta-eletricidade') }}">Falta de eletricidade</a></li>
                     <li><a class="footer-link" href="{{ url('/falta-agua') }}">Falta de água</a></li>
-                    <li><a class="footer-link" href="{{ url('/') }}">Mapa ao vivo</a></li>
+                    <li><a class="footer-link" href="{{ url('/') }}">Avisos</a></li>
                 </ul>
             </div>
             <div>
@@ -190,6 +205,9 @@
                     <a href="https://tejobit.com" target="_blank" rel="noopener"
                         class="font-semibold text-ink underline decoration-line underline-offset-2 hover:decoration-ink">TejoBit</a>
                     · Mapas &copy; OpenStreetMap
+                    · Concelhos adaptados de <a class="underline" href="https://www.geonames.org/">GeoNames</a> e
+                    <a class="underline" href="https://github.com/open-admin-data/portugal-administrative-divisions">Open Admin Data</a>
+                    (<a class="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)
                 </span>
             </div>
         </div>
@@ -199,7 +217,7 @@
     <nav class="tabbar" aria-label="Navegação rápida">
         <div class="mx-auto grid h-full max-w-xl grid-cols-4">
             <a href="{{ url('/') }}" class="tabbar-item" @if (request()->is('/')) aria-current="page" @endif>
-                <x-icon name="map-pin" :size="22" /> Mapa
+                <x-icon name="map-pin" :size="22" /> Início
             </a>
             <a href="{{ url('/falta-eletricidade') }}" class="tabbar-item tabbar-item-power"
                 @if (request()->is('falta-eletricidade')) aria-current="page" @endif>

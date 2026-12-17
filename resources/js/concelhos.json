@@ -1,0 +1,1234 @@
+{
+  "Angra do Heroísmo · Açores": [
+    38.69526,
+    -27.24913
+  ],
+  "Calheta · Açores": [
+    38.59767,
+    -27.91459
+  ],
+  "Corvo · Açores": [
+    39.69771,
+    -31.1055
+  ],
+  "Horta · Açores": [
+    38.57097,
+    -28.6792
+  ],
+  "Lagoa · Açores": [
+    37.74821,
+    -25.54028
+  ],
+  "Lajes das Flores · Açores": [
+    39.41619,
+    -31.21725
+  ],
+  "Lajes do Pico · Açores": [
+    38.42797,
+    -28.17402
+  ],
+  "Madalena · Açores": [
+    38.53559,
+    -28.52343
+  ],
+  "Nordeste · Açores": [
+    37.82721,
+    -25.22863
+  ],
+  "Ponta Delgada · Açores": [
+    37.7423,
+    -25.67093
+  ],
+  "Povoação · Açores": [
+    37.76471,
+    -25.24487
+  ],
+  "Ribeira Grande · Açores": [
+    37.80459,
+    -25.46835
+  ],
+  "Santa Cruz da Graciosa · Açores": [
+    39.04946,
+    -28.00432
+  ],
+  "Santa Cruz das Flores · Açores": [
+    39.46984,
+    -31.18514
+  ],
+  "São Roque do Pico · Açores": [
+    38.48817,
+    -28.29261
+  ],
+  "Velas · Açores": [
+    38.67995,
+    -28.15155
+  ],
+  "Vila da Praia da Vitória · Açores": [
+    38.74064,
+    -27.13098
+  ],
+  "Vila do Porto · Açores": [
+    36.97454,
+    -25.09967
+  ],
+  "Vila Franca do Campo · Açores": [
+    37.73661,
+    -25.42914
+  ],
+  "Águeda · Aveiro": [
+    40.58052,
+    -8.42542
+  ],
+  "Albergaria-a-Velha · Aveiro": [
+    40.68706,
+    -8.50399
+  ],
+  "Anadia · Aveiro": [
+    40.45106,
+    -8.46246
+  ],
+  "Arouca · Aveiro": [
+    40.92658,
+    -8.27251
+  ],
+  "Aveiro · Aveiro": [
+    40.62398,
+    -8.61628
+  ],
+  "Castelo de Paiva · Aveiro": [
+    41.03353,
+    -8.29822
+  ],
+  "Espinho · Aveiro": [
+    40.99901,
+    -8.62506
+  ],
+  "Estarreja · Aveiro": [
+    40.75463,
+    -8.57917
+  ],
+  "Ílhavo · Aveiro": [
+    40.6117,
+    -8.72
+  ],
+  "Mealhada · Aveiro": [
+    40.36273,
+    -8.44781
+  ],
+  "Murtosa · Aveiro": [
+    40.74301,
+    -8.64023
+  ],
+  "Oliveira de Azeméis · Aveiro": [
+    40.85078,
+    -8.46945
+  ],
+  "Oliveira do Bairro · Aveiro": [
+    40.50977,
+    -8.56374
+  ],
+  "Ovar · Aveiro": [
+    40.89422,
+    -8.61226
+  ],
+  "Santa Maria da Feira · Aveiro": [
+    40.96043,
+    -8.51545
+  ],
+  "São João da Madeira · Aveiro": [
+    40.89772,
+    -8.49283
+  ],
+  "Sever do Vouga · Aveiro": [
+    40.73156,
+    -8.35493
+  ],
+  "Vagos · Aveiro": [
+    40.49943,
+    -8.6783
+  ],
+  "Vale de Cambra · Aveiro": [
+    40.845,
+    -8.36022
+  ],
+  "Aljustrel · Beja": [
+    37.90559,
+    -8.19304
+  ],
+  "Almodôvar · Beja": [
+    37.4959,
+    -8.09372
+  ],
+  "Alvito · Beja": [
+    38.24653,
+    -8.05038
+  ],
+  "Barrancos · Beja": [
+    38.15459,
+    -7.07115
+  ],
+  "Beja · Beja": [
+    37.988,
+    -7.87773
+  ],
+  "Castro Verde · Beja": [
+    37.71193,
+    -8.02416
+  ],
+  "Cuba · Beja": [
+    38.21972,
+    -7.92114
+  ],
+  "Ferreira do Alentejo · Beja": [
+    38.09918,
+    -8.17137
+  ],
+  "Mértola · Beja": [
+    37.65918,
+    -7.66434
+  ],
+  "Moura · Beja": [
+    38.13148,
+    -7.29677
+  ],
+  "Odemira · Beja": [
+    37.62724,
+    -8.573
+  ],
+  "Ourique · Beja": [
+    37.69156,
+    -8.31031
+  ],
+  "Serpa · Beja": [
+    37.95201,
+    -7.47534
+  ],
+  "Vidigueira · Beja": [
+    38.18448,
+    -7.74469
+  ],
+  "Amares · Braga": [
+    41.64718,
+    -8.35558
+  ],
+  "Barcelos · Braga": [
+    41.53183,
+    -8.61233
+  ],
+  "Braga · Braga": [
+    41.55801,
+    -8.42308
+  ],
+  "Cabeceiras de Basto · Braga": [
+    41.52079,
+    -7.97198
+  ],
+  "Celorico de Basto · Braga": [
+    41.40278,
+    -8.03346
+  ],
+  "Esposende · Braga": [
+    41.54516,
+    -8.75754
+  ],
+  "Fafe · Braga": [
+    41.46837,
+    -8.15863
+  ],
+  "Guimarães · Braga": [
+    41.44384,
+    -8.28918
+  ],
+  "Póvoa de Lanhoso · Braga": [
+    41.58825,
+    -8.26447
+  ],
+  "Terras de Bouro · Braga": [
+    41.73914,
+    -8.19109
+  ],
+  "Vieira do Minho · Braga": [
+    41.63557,
+    -8.13244
+  ],
+  "Vila Nova de Famalicão · Braga": [
+    41.41223,
+    -8.48511
+  ],
+  "Vila Verde · Braga": [
+    41.64869,
+    -8.43628
+  ],
+  "Vizela · Braga": [
+    41.37529,
+    -8.2931
+  ],
+  "Alfândega da Fé · Bragança": [
+    41.3495,
+    -6.95063
+  ],
+  "Bragança · Bragança": [
+    41.75608,
+    -6.75535
+  ],
+  "Carrazeda de Ansiães · Bragança": [
+    41.23424,
+    -7.31129
+  ],
+  "Freixo de Espada à Cinta · Bragança": [
+    41.12344,
+    -6.82463
+  ],
+  "Macedo de Cavaleiros · Bragança": [
+    41.55132,
+    -6.93355
+  ],
+  "Miranda do Douro · Bragança": [
+    41.51902,
+    -6.35449
+  ],
+  "Mirandela · Bragança": [
+    41.50098,
+    -7.19185
+  ],
+  "Mogadouro · Bragança": [
+    41.34193,
+    -6.71934
+  ],
+  "Torre de Moncorvo · Bragança": [
+    41.17922,
+    -7.0358
+  ],
+  "Vila Flor · Bragança": [
+    41.31429,
+    -7.15071
+  ],
+  "Vimioso · Bragança": [
+    41.57287,
+    -6.52087
+  ],
+  "Vinhais · Bragança": [
+    41.83104,
+    -7.04061
+  ],
+  "Belmonte · Castelo Branco": [
+    40.36181,
+    -7.35157
+  ],
+  "Castelo Branco · Castelo Branco": [
+    39.88847,
+    -7.51313
+  ],
+  "Covilhã · Castelo Branco": [
+    40.29227,
+    -7.50366
+  ],
+  "Fundão · Castelo Branco": [
+    40.12412,
+    -7.49542
+  ],
+  "Idanha-a-Nova · Castelo Branco": [
+    39.92957,
+    -7.2369
+  ],
+  "Oleiros · Castelo Branco": [
+    39.94948,
+    -7.88592
+  ],
+  "Penamacor · Castelo Branco": [
+    40.15495,
+    -7.17149
+  ],
+  "Proença-a-Nova · Castelo Branco": [
+    39.757,
+    -7.92595
+  ],
+  "Sertã · Castelo Branco": [
+    39.82175,
+    -8.09845
+  ],
+  "Vila de Rei · Castelo Branco": [
+    39.70685,
+    -8.12836
+  ],
+  "Vila Velha de Ródão · Castelo Branco": [
+    39.68709,
+    -7.65987
+  ],
+  "Arganil · Coimbra": [
+    40.2353,
+    -7.9811
+  ],
+  "Cantanhede · Coimbra": [
+    40.36354,
+    -8.60549
+  ],
+  "Coimbra · Coimbra": [
+    40.21026,
+    -8.42683
+  ],
+  "Condeixa-a-Nova · Coimbra": [
+    40.10639,
+    -8.49632
+  ],
+  "Figueira da Foz · Coimbra": [
+    40.15825,
+    -8.80609
+  ],
+  "Góis · Coimbra": [
+    40.12535,
+    -8.0834
+  ],
+  "Lousã · Coimbra": [
+    40.14087,
+    -8.2405
+  ],
+  "Mira · Coimbra": [
+    40.44559,
+    -8.73849
+  ],
+  "Miranda do Corvo · Coimbra": [
+    40.1091,
+    -8.32678
+  ],
+  "Montemor-o-Velho · Coimbra": [
+    40.19385,
+    -8.66696
+  ],
+  "Oliveira do Hospital · Coimbra": [
+    40.35522,
+    -7.86481
+  ],
+  "Pampilhosa da Serra · Coimbra": [
+    40.07997,
+    -7.90994
+  ],
+  "Penacova · Coimbra": [
+    40.29999,
+    -8.24784
+  ],
+  "Penela · Coimbra": [
+    40.01224,
+    -8.38194
+  ],
+  "Soure · Coimbra": [
+    40.06879,
+    -8.6277
+  ],
+  "Tábua · Coimbra": [
+    40.3571,
+    -8.0286
+  ],
+  "Vila Nova de Poiares · Coimbra": [
+    40.22129,
+    -8.24105
+  ],
+  "Alandroal · Évora": [
+    38.62924,
+    -7.36599
+  ],
+  "Arraiolos · Évora": [
+    38.76774,
+    -7.95831
+  ],
+  "Borba · Évora": [
+    38.81412,
+    -7.46721
+  ],
+  "Estremoz · Évora": [
+    38.84996,
+    -7.60117
+  ],
+  "Évora · Évora": [
+    38.5665,
+    -7.8946
+  ],
+  "Montemor-o-Novo · Évora": [
+    38.64795,
+    -8.21289
+  ],
+  "Mora · Évora": [
+    38.92174,
+    -8.09972
+  ],
+  "Mourão · Évora": [
+    38.29778,
+    -7.2223
+  ],
+  "Portel · Évora": [
+    38.29385,
+    -7.72762
+  ],
+  "Redondo · Évora": [
+    38.5801,
+    -7.59659
+  ],
+  "Reguengos de Monsaraz · Évora": [
+    38.398,
+    -7.467
+  ],
+  "Vendas Novas · Évora": [
+    38.63975,
+    -8.54702
+  ],
+  "Viana do Alentejo · Évora": [
+    38.33645,
+    -8.00011
+  ],
+  "Vila Viçosa · Évora": [
+    38.77591,
+    -7.41607
+  ],
+  "Albufeira · Faro": [
+    37.08341,
+    -8.26139
+  ],
+  "Alcoutim · Faro": [
+    37.424,
+    -7.65456
+  ],
+  "Aljezur · Faro": [
+    37.30856,
+    -8.80486
+  ],
+  "Castro Marim · Faro": [
+    37.25865,
+    -7.50732
+  ],
+  "Faro · Faro": [
+    37.02508,
+    -7.92944
+  ],
+  "Lagoa · Faro": [
+    37.10505,
+    -8.45974
+  ],
+  "Lagos · Faro": [
+    37.09567,
+    -8.67661
+  ],
+  "Loulé · Faro": [
+    37.14399,
+    -8.02345
+  ],
+  "Monchique · Faro": [
+    37.31664,
+    -8.5834
+  ],
+  "Olhão · Faro": [
+    37.04509,
+    -7.81032
+  ],
+  "Portimão · Faro": [
+    37.17544,
+    -8.5842
+  ],
+  "São Brás de Alportel · Faro": [
+    37.19564,
+    -7.87546
+  ],
+  "Silves · Faro": [
+    37.20343,
+    -8.33472
+  ],
+  "Tavira · Faro": [
+    37.13085,
+    -7.6506
+  ],
+  "Vila do Bispo · Faro": [
+    37.08841,
+    -8.90785
+  ],
+  "Vila Real de Santo António · Faro": [
+    37.19232,
+    -7.42538
+  ],
+  "Aguiar da Beira · Guarda": [
+    40.78319,
+    -7.52691
+  ],
+  "Almeida · Guarda": [
+    40.7307,
+    -6.90594
+  ],
+  "Celorico da Beira · Guarda": [
+    40.61785,
+    -7.38625
+  ],
+  "Figueira de Castelo Rodrigo · Guarda": [
+    40.87356,
+    -6.96842
+  ],
+  "Fornos de Algodres · Guarda": [
+    40.64942,
+    -7.49727
+  ],
+  "Gouveia · Guarda": [
+    40.50829,
+    -7.5905
+  ],
+  "Guarda · Guarda": [
+    40.5295,
+    -7.24123
+  ],
+  "Manteigas · Guarda": [
+    40.40631,
+    -7.50074
+  ],
+  "Mêda · Guarda": [
+    40.93238,
+    -7.26495
+  ],
+  "Pinhel · Guarda": [
+    40.74242,
+    -7.12659
+  ],
+  "Sabugal · Guarda": [
+    40.36992,
+    -7.09305
+  ],
+  "Seia · Guarda": [
+    40.42203,
+    -7.70245
+  ],
+  "Trancoso · Guarda": [
+    40.79181,
+    -7.3254
+  ],
+  "Vila Nova de Foz Côa · Guarda": [
+    41.0637,
+    -7.20389
+  ],
+  "Alcobaça · Leiria": [
+    39.55441,
+    -8.98833
+  ],
+  "Alvaiázere · Leiria": [
+    39.81951,
+    -8.38858
+  ],
+  "Ansião · Leiria": [
+    39.93424,
+    -8.42045
+  ],
+  "Batalha · Leiria": [
+    39.64784,
+    -8.78108
+  ],
+  "Bombarral · Leiria": [
+    39.28106,
+    -9.17002
+  ],
+  "Caldas da Rainha · Leiria": [
+    39.41226,
+    -9.13617
+  ],
+  "Castanheira de Pêra · Leiria": [
+    40.03228,
+    -8.18889
+  ],
+  "Figueiró dos Vinhos · Leiria": [
+    39.90617,
+    -8.27753
+  ],
+  "Leiria · Leiria": [
+    39.74644,
+    -8.80623
+  ],
+  "Marinha Grande · Leiria": [
+    39.77681,
+    -8.95005
+  ],
+  "Nazaré · Leiria": [
+    39.59965,
+    -9.07162
+  ],
+  "Óbidos · Leiria": [
+    39.36194,
+    -9.15714
+  ],
+  "Pedrógão Grande · Leiria": [
+    39.92682,
+    -8.20093
+  ],
+  "Peniche · Leiria": [
+    39.36166,
+    -9.36869
+  ],
+  "Pombal · Leiria": [
+    39.90735,
+    -8.66949
+  ],
+  "Porto de Mós · Leiria": [
+    39.60547,
+    -8.81893
+  ],
+  "Alenquer · Lisboa": [
+    39.06487,
+    -9.00707
+  ],
+  "Amadora · Lisboa": [
+    38.75571,
+    -9.22342
+  ],
+  "Arruda dos Vinhos · Lisboa": [
+    38.97172,
+    -9.08807
+  ],
+  "Azambuja · Lisboa": [
+    39.14559,
+    -8.89045
+  ],
+  "Cadaval · Lisboa": [
+    39.24621,
+    -9.06738
+  ],
+  "Cascais · Lisboa": [
+    38.74333,
+    -9.46382
+  ],
+  "Lisboa · Lisboa": [
+    38.72635,
+    -9.14843
+  ],
+  "Loures · Lisboa": [
+    38.83024,
+    -9.13343
+  ],
+  "Lourinhã · Lisboa": [
+    39.24745,
+    -9.31194
+  ],
+  "Mafra · Lisboa": [
+    38.94107,
+    -9.32636
+  ],
+  "Odivelas · Lisboa": [
+    38.79705,
+    -9.19108
+  ],
+  "Oeiras · Lisboa": [
+    38.71371,
+    -9.26832
+  ],
+  "Sintra · Lisboa": [
+    38.81439,
+    -9.3837
+  ],
+  "Sobral de Monte Agraço · Lisboa": [
+    38.99585,
+    -9.17409
+  ],
+  "Torres Vedras · Lisboa": [
+    39.10222,
+    -9.25238
+  ],
+  "Vila Franca de Xira · Lisboa": [
+    38.92137,
+    -9.0322
+  ],
+  "Calheta · Madeira": [
+    32.76367,
+    -17.19765
+  ],
+  "Câmara de Lobos · Madeira": [
+    32.68722,
+    -16.98567
+  ],
+  "Funchal · Madeira": [
+    32.67617,
+    -16.91722
+  ],
+  "Machico · Madeira": [
+    32.74472,
+    -16.70772
+  ],
+  "Ponta do Sol · Madeira": [
+    32.70856,
+    -17.10373
+  ],
+  "Porto Moniz · Madeira": [
+    32.85959,
+    -17.17575
+  ],
+  "Porto Santo · Madeira": [
+    33.07145,
+    -16.34304
+  ],
+  "Ribeira Brava · Madeira": [
+    32.70589,
+    -17.03578
+  ],
+  "Santa Cruz · Madeira": [
+    32.67495,
+    -16.83088
+  ],
+  "Santana · Madeira": [
+    32.79658,
+    -16.90444
+  ],
+  "São Vicente · Madeira": [
+    32.81728,
+    -16.98347
+  ],
+  "Alter do Chão · Portalegre": [
+    39.23098,
+    -7.7443
+  ],
+  "Arronches · Portalegre": [
+    39.13823,
+    -7.24963
+  ],
+  "Avis · Portalegre": [
+    39.06448,
+    -7.8956
+  ],
+  "Campo Maior · Portalegre": [
+    39.02935,
+    -7.06479
+  ],
+  "Castelo de Vide · Portalegre": [
+    39.43336,
+    -7.51465
+  ],
+  "Crato · Portalegre": [
+    39.28657,
+    -7.64408
+  ],
+  "Elvas · Portalegre": [
+    38.89868,
+    -7.22426
+  ],
+  "Fronteira · Portalegre": [
+    39.07179,
+    -7.61052
+  ],
+  "Gavião · Portalegre": [
+    39.44462,
+    -7.89532
+  ],
+  "Marvão · Portalegre": [
+    39.40516,
+    -7.35854
+  ],
+  "Monforte · Portalegre": [
+    39.0496,
+    -7.44428
+  ],
+  "Nisa · Portalegre": [
+    39.51828,
+    -7.67496
+  ],
+  "Ponte de Sor · Portalegre": [
+    39.21441,
+    -8.0542
+  ],
+  "Portalegre · Portalegre": [
+    39.2974,
+    -7.41538
+  ],
+  "Sousel · Portalegre": [
+    38.96685,
+    -7.71788
+  ],
+  "Amarante · Porto": [
+    41.2705,
+    -8.06503
+  ],
+  "Baião · Porto": [
+    41.16384,
+    -8.03581
+  ],
+  "Felgueiras · Porto": [
+    41.34774,
+    -8.20808
+  ],
+  "Gondomar · Porto": [
+    41.12015,
+    -8.49595
+  ],
+  "Lousada · Porto": [
+    41.28355,
+    -8.27437
+  ],
+  "Maia · Porto": [
+    41.24254,
+    -8.60257
+  ],
+  "Marco de Canaveses · Porto": [
+    41.15545,
+    -8.16954
+  ],
+  "Matosinhos · Porto": [
+    41.20766,
+    -8.66743
+  ],
+  "Paços de Ferreira · Porto": [
+    41.28964,
+    -8.37584
+  ],
+  "Paredes · Porto": [
+    41.20501,
+    -8.37506
+  ],
+  "Penafiel · Porto": [
+    41.20931,
+    -8.26996
+  ],
+  "Porto · Porto": [
+    41.15556,
+    -8.62672
+  ],
+  "Póvoa de Varzim · Porto": [
+    41.39158,
+    -8.75713
+  ],
+  "Santo Tirso · Porto": [
+    41.33014,
+    -8.43827
+  ],
+  "Trofa · Porto": [
+    41.30646,
+    -8.5764
+  ],
+  "Valongo · Porto": [
+    41.20797,
+    -8.50086
+  ],
+  "Vila do Conde · Porto": [
+    41.33291,
+    -8.68288
+  ],
+  "Vila Nova de Gaia · Porto": [
+    41.13695,
+    -8.62701
+  ],
+  "Abrantes · Santarém": [
+    39.47165,
+    -8.17533
+  ],
+  "Alcanena · Santarém": [
+    39.46746,
+    -8.68831
+  ],
+  "Almeirim · Santarém": [
+    39.15781,
+    -8.59004
+  ],
+  "Alpiarça · Santarém": [
+    39.23882,
+    -8.56336
+  ],
+  "Benavente · Santarém": [
+    38.908,
+    -8.76898
+  ],
+  "Cartaxo · Santarém": [
+    39.15377,
+    -8.81373
+  ],
+  "Chamusca · Santarém": [
+    39.299,
+    -8.39933
+  ],
+  "Constância · Santarém": [
+    39.45718,
+    -8.30368
+  ],
+  "Coruche · Santarém": [
+    38.9595,
+    -8.52745
+  ],
+  "Entroncamento · Santarém": [
+    39.46655,
+    -8.47624
+  ],
+  "Ferreira do Zêzere · Santarém": [
+    39.72303,
+    -8.31661
+  ],
+  "Golegã · Santarém": [
+    39.38683,
+    -8.50591
+  ],
+  "Mação · Santarém": [
+    39.59331,
+    -7.99772
+  ],
+  "Ourém · Santarém": [
+    39.66179,
+    -8.57895
+  ],
+  "Rio Maior · Santarém": [
+    39.34288,
+    -8.93806
+  ],
+  "Salvaterra de Magos · Santarém": [
+    39.04482,
+    -8.68903
+  ],
+  "Santarém · Santarém": [
+    39.32131,
+    -8.71313
+  ],
+  "Sardoal · Santarém": [
+    39.55643,
+    -8.14323
+  ],
+  "Tomar · Santarém": [
+    39.6104,
+    -8.39346
+  ],
+  "Torres Novas · Santarém": [
+    39.4916,
+    -8.54796
+  ],
+  "Vila Nova da Barquinha · Santarém": [
+    39.47559,
+    -8.40953
+  ],
+  "Alcácer do Sal · Setúbal": [
+    38.3882,
+    -8.50011
+  ],
+  "Alcochete · Setúbal": [
+    38.73827,
+    -8.97936
+  ],
+  "Almada · Setúbal": [
+    38.68399,
+    -9.14955
+  ],
+  "Barreiro · Setúbal": [
+    38.6376,
+    -9.05168
+  ],
+  "Grândola · Setúbal": [
+    38.18999,
+    -8.61197
+  ],
+  "Moita · Setúbal": [
+    38.65854,
+    -9.0104
+  ],
+  "Montijo · Setúbal": [
+    38.7299,
+    -8.69364
+  ],
+  "Palmela · Setúbal": [
+    38.58423,
+    -8.89996
+  ],
+  "Santiago do Cacém · Setúbal": [
+    38.02502,
+    -8.67577
+  ],
+  "Seixal · Setúbal": [
+    38.61173,
+    -9.10371
+  ],
+  "Sesimbra · Setúbal": [
+    38.49486,
+    -9.12011
+  ],
+  "Setúbal · Setúbal": [
+    38.51742,
+    -8.90817
+  ],
+  "Sines · Setúbal": [
+    37.95359,
+    -8.87117
+  ],
+  "Arcos de Valdevez · Viana do Castelo": [
+    41.87348,
+    -8.42624
+  ],
+  "Caminha · Viana do Castelo": [
+    41.84647,
+    -8.80133
+  ],
+  "Melgaço · Viana do Castelo": [
+    42.08067,
+    -8.24844
+  ],
+  "Monção · Viana do Castelo": [
+    42.07257,
+    -8.48488
+  ],
+  "Paredes de Coura · Viana do Castelo": [
+    41.90995,
+    -8.57034
+  ],
+  "Ponte da Barca · Viana do Castelo": [
+    41.80669,
+    -8.31014
+  ],
+  "Ponte de Lima · Viana do Castelo": [
+    41.74682,
+    -8.57637
+  ],
+  "Valença · Viana do Castelo": [
+    42.02821,
+    -8.63388
+  ],
+  "Viana do Castelo · Viana do Castelo": [
+    41.69371,
+    -8.83456
+  ],
+  "Vila Nova de Cerveira · Viana do Castelo": [
+    41.9331,
+    -8.70533
+  ],
+  "Alijó · Vila Real": [
+    41.28447,
+    -7.48545
+  ],
+  "Boticas · Vila Real": [
+    41.67585,
+    -7.71604
+  ],
+  "Chaves · Vila Real": [
+    41.73961,
+    -7.4503
+  ],
+  "Mesão Frio · Vila Real": [
+    41.1619,
+    -7.87284
+  ],
+  "Mondim de Basto · Vila Real": [
+    41.41347,
+    -7.95479
+  ],
+  "Montalegre · Vila Real": [
+    41.8318,
+    -7.78999
+  ],
+  "Murça · Vila Real": [
+    41.41825,
+    -7.45121
+  ],
+  "Peso da Régua · Vila Real": [
+    41.19157,
+    -7.83668
+  ],
+  "Ribeira de Pena · Vila Real": [
+    41.51021,
+    -7.79673
+  ],
+  "Sabrosa · Vila Real": [
+    41.25318,
+    -7.5902
+  ],
+  "Santa Marta de Penaguião · Vila Real": [
+    41.22136,
+    -7.79634
+  ],
+  "Valpaços · Vila Real": [
+    41.62082,
+    -7.33607
+  ],
+  "Vila Pouca de Aguiar · Vila Real": [
+    41.52079,
+    -7.63671
+  ],
+  "Vila Real · Vila Real": [
+    41.30021,
+    -7.73985
+  ],
+  "Armamar · Viseu": [
+    41.09718,
+    -7.68553
+  ],
+  "Carregal do Sal · Viseu": [
+    40.45007,
+    -7.99819
+  ],
+  "Castro Daire · Viseu": [
+    40.92279,
+    -7.93878
+  ],
+  "Cinfães · Viseu": [
+    41.03986,
+    -8.11218
+  ],
+  "Lamego · Viseu": [
+    41.10229,
+    -7.81025
+  ],
+  "Mangualde · Viseu": [
+    40.5956,
+    -7.71727
+  ],
+  "Moimenta da Beira · Viseu": [
+    40.97134,
+    -7.62959
+  ],
+  "Mortágua · Viseu": [
+    40.39434,
+    -8.25811
+  ],
+  "Nelas · Viseu": [
+    40.52946,
+    -7.88259
+  ],
+  "Oliveira de Frades · Viseu": [
+    40.74639,
+    -8.1752
+  ],
+  "Penalva do Castelo · Viseu": [
+    40.66791,
+    -7.66015
+  ],
+  "Penedono · Viseu": [
+    40.993,
+    -7.39401
+  ],
+  "Resende · Viseu": [
+    41.07688,
+    -7.95123
+  ],
+  "Santa Comba Dão · Viseu": [
+    40.40442,
+    -8.1138
+  ],
+  "São João da Pesqueira · Viseu": [
+    41.11079,
+    -7.43382
+  ],
+  "São Pedro do Sul · Viseu": [
+    40.80073,
+    -8.09023
+  ],
+  "Sátão · Viseu": [
+    40.76246,
+    -7.676
+  ],
+  "Sernancelhe · Viseu": [
+    40.92097,
+    -7.51226
+  ],
+  "Tabuaço · Viseu": [
+    41.09555,
+    -7.56735
+  ],
+  "Tarouca · Viseu": [
+    41.02651,
+    -7.74998
+  ],
+  "Tondela · Viseu": [
+    40.54052,
+    -8.1004
+  ],
+  "Vila Nova de Paiva · Viseu": [
+    40.8659,
+    -7.76127
+  ],
+  "Viseu · Viseu": [
+    40.6745,
+    -7.91721
+  ],
+  "Vouzela · Viseu": [
+    40.68944,
+    -8.1136
+  ]
+}

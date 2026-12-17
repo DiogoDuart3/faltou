@@ -28,6 +28,8 @@ class OutageReportController extends Controller
     public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([
+            'client_id' => ['sometimes', 'string', 'alpha_dash:ascii', 'min:16', 'max:64'],
+            'created_ms' => ['sometimes', 'integer', 'digits:13'],
             'type' => ['required', 'in:power,water'],
             'lat' => ['required', 'numeric', 'between:-90,90'],
             'lng' => ['required', 'numeric', 'between:-180,180'],
@@ -37,16 +39,8 @@ class OutageReportController extends Controller
             'method' => ['nullable', 'in:gps,map,manual'],
         ]);
 
-        $report = OutageReport::create([
-            'type' => $validated['type'],
-            'lat' => $validated['lat'],
-            'lng' => $validated['lng'],
-            'locality' => isset($validated['locality']) ? trim($validated['locality']) : null,
-            'note' => isset($validated['note']) ? trim($validated['note']) : null,
-            'impact' => isset($validated['impact']) ? trim($validated['impact']) : null,
-            'method' => $validated['method'] ?? null,
-        ]);
+        $report = OutageReport::submit($validated);
 
-        return response()->json($report, 201);
+        return response()->json($report, $report->wasRecentlyCreated ? 201 : 200);
     }
 }

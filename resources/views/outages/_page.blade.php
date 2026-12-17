@@ -7,12 +7,8 @@
         <span class="icon-tile icon-tile-{{ $tone }} !h-12 !w-12"><x-icon :name="$icon" :size="24" /></span>
         <div class="min-w-0">
             <h1 class="text-2xl leading-tight font-semibold tracking-tight sm:text-3xl">{{ $title }}</h1>
-            <p class="mt-1 flex items-center gap-2 text-sm text-muted">
-                <span class="live-dot shrink-0"></span>
-                <span>
-                    <strong class="font-semibold text-ink tabular-nums" data-report-count="{{ $type }}">0</strong>
-                    avisos ativos nas últimas 24 horas
-                </span>
+            <p class="mt-1 text-muted">Este aviso informa a comunidade. Para comunicar a avaria ao operador,
+                <a class="font-medium underline underline-offset-4" href="{{ url('/contactos') }}">consulte os contactos</a>.
             </p>
         </div>
     </div>
@@ -20,29 +16,43 @@
     <div class="mt-5 grid grid-cols-1 items-start gap-5 sm:mt-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-6">
 
         {{-- Report form --}}
-        <form class="card space-y-6 lg:sticky lg:top-24" data-report-form novalidate>
+        <form class="card min-w-0 space-y-6" data-report-form novalidate>
             <div>
                 <div class="step">
                     <span class="step-number">1</span>
                     <h2 class="step-title">Onde está a acontecer?</h2>
                 </div>
                 <div class="mt-3 space-y-3">
-                    <button class="btn {{ $btnClass }} btn-lg w-full" type="button" data-use-location>
-                        <x-icon name="locate" :size="18" /> Usar a minha localização
-                    </button>
-                    <p class="text-center text-sm text-muted">ou toque no mapa para marcar o local</p>
-                    <div class="map-shell">
-                        <div class="map" data-map>A carregar mapa...</div>
+                    <label class="field">
+                        <span class="field-label">Concelho</span>
+                        <select class="input" data-municipality aria-describedby="local-status" autocomplete="off">
+                            <option value="">Escolha o concelho</option>
+                        </select>
+                    </label>
+                    <p class="text-muted">Pode escolher o concelho sem internet. Com GPS, publica o ponto indicado pelo dispositivo.</p>
+                    <div class="report-locate">
+                        <button class="btn btn-secondary" type="button" data-use-location>
+                            <x-icon name="locate" /> Usar GPS
+                        </button>
+                        <button class="btn btn-secondary" type="button" data-toggle-map aria-expanded="false" aria-controls="report-map">
+                            <x-icon name="map-pin" /> <span>Marcar no mapa</span>
+                        </button>
                     </div>
+                    <div id="report-map" class="space-y-2" hidden>
+                        <p class="text-muted">Toque no local da falha. Os outros pontos são avisos da comunidade.</p>
+                        <div class="map-shell">
+                            <div class="map" data-map aria-label="{{ $mapCaption }}">A carregar mapa…</div>
+                        </div>
+                    </div>
+                    <p class="text-muted" role="status" data-map-message hidden></p>
                     <div class="location-status" data-location-status-box>
-                        <x-icon name="map-pin" :size="16" class="shrink-0" />
-                        <span class="min-w-0 break-words" data-location-status role="status">Sem localização definida.</span>
+                        <x-icon name="map-pin" :size="18" class="shrink-0" />
+                        <span id="local-status" class="min-w-0 break-words" data-location-status role="status">Ainda não escolheu o local.</span>
                     </div>
-                    <p class="text-xs text-muted">{{ $mapCaption }} Os pontos no mapa são avisos de outras pessoas.</p>
                     <details class="group">
                         <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-1 text-sm font-medium text-muted hover:text-ink [&::-webkit-details-marker]:hidden">
                             <x-icon name="chevron-right" :size="14" class="transition group-open:rotate-90" />
-                            Inserir coordenadas manualmente
+                            Inserir coordenadas
                         </summary>
                         <div class="mt-1 grid grid-cols-2 gap-3">
                             <label class="field">
@@ -55,7 +65,6 @@
                             </label>
                         </div>
                     </details>
-                    <input type="hidden" data-location-method value="manual" />
                 </div>
             </div>
 
@@ -84,35 +93,39 @@
                 </label>
                 <p class="mt-3 flex items-start gap-2 text-sm text-muted">
                     <x-icon name="shield" :size="16" class="mt-0.5 shrink-0" />
-                    Anónimo. Só a localidade aproximada fica visível, durante 24 horas.
+                    O ponto no mapa e a descrição ficam públicos durante 24 horas. Evite indicar a sua morada.
                 </p>
             </div>
 
             <div class="sticky-submit space-y-2">
                 <p class="form-status text-center" data-form-status role="status"></p>
-                <button class="btn btn-primary btn-lg w-full" type="submit">Publicar aviso</button>
+                <button class="btn {{ $btnClass }} btn-lg w-full" type="submit">Publicar aviso</button>
             </div>
         </form>
 
         {{-- Live info --}}
-        <div class="space-y-5">
+        <div class="min-w-0 space-y-5">
             <div class="card !p-0" data-tabs>
+                <div class="px-4 pt-4">
+                    <h2 class="step-title">Últimas 24 horas</h2>
+                    <p class="text-muted">Avisos em Portugal · <strong class="text-ink" data-report-count="{{ $type }}">–</strong></p>
+                    <p class="text-muted" data-freshness role="status"></p>
+                </div>
                 <div class="border-b border-line p-3">
-                    <div class="tabs tabs-full" role="tablist" aria-label="Atividade na zona">
+                    <div class="tabs tabs-full" role="tablist" aria-label="Atividade da comunidade">
                         <button type="button" class="tab" role="tab" aria-selected="true" id="tab-avisos-{{ $type }}"
                             aria-controls="painel-avisos-{{ $type }}" data-tab="avisos">
-                            Avisos ativos
+                            Avisos
                         </button>
                         <button type="button" class="tab" role="tab" aria-selected="false" id="tab-comentarios-{{ $type }}"
                             aria-controls="painel-comentarios-{{ $type }}" data-tab="comentarios">
-                            <x-icon name="message" :size="16" /> Comentários
+                            Comentários
                         </button>
                     </div>
                 </div>
 
                 <div class="p-3 sm:p-4" role="tabpanel" id="painel-avisos-{{ $type }}"
                     aria-labelledby="tab-avisos-{{ $type }}" data-tab-panel="avisos">
-                    <p class="mb-3 px-1 text-sm text-muted">Relatos das últimas 24 horas, mais recentes primeiro.</p>
                     <div class="max-h-[30rem] space-y-2 overflow-y-auto" data-report-list>
                         <div class="skeleton"></div>
                         <div class="skeleton"></div>
@@ -126,11 +139,11 @@
                             <span>Atualização curta para a comunidade</span>
                             <span class="field-hint shrink-0"><span data-count-for="comment">0</span>/140</span>
                         </label>
-                        <div class="flex items-end gap-2">
+                        <div class="space-y-2">
                             <textarea id="comment-{{ $type }}" class="input" rows="2" maxlength="140" data-comment-text
                                 data-counted="comment" placeholder="{{ $commentPlaceholder }}"></textarea>
-                            <button class="btn btn-primary !h-12 !w-12 shrink-0 !p-0" type="submit" aria-label="Enviar comentário">
-                                <x-icon name="send" :size="18" />
+                            <button class="btn btn-primary w-full" type="submit">
+                                <x-icon name="send" :size="18" /> Enviar comentário
                             </button>
                         </div>
                         <p class="form-status" data-comment-status role="status"></p>
@@ -141,7 +154,7 @@
                 </div>
             </div>
 
-            <div class="card-flat flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between lg:flex-col lg:items-stretch xl:flex-row xl:items-center">
+            <div class="card-flat flex flex-col gap-4">
                 <div class="flex items-start gap-3">
                     <span class="icon-tile"><x-icon name="phone" :size="18" /></span>
                     <div>
@@ -149,7 +162,7 @@
                         <p class="text-sm text-muted">{{ $contactText }}</p>
                     </div>
                 </div>
-                <div class="grid shrink-0 grid-cols-2 gap-2 sm:flex">
+                <div class="report-help-actions">
                     @if (!empty($contactPhone))
                         <a href="tel:{{ str_replace(' ', '', $contactPhone) }}" class="btn btn-secondary tabular-nums">
                             <x-icon name="phone" :size="16" /> {{ $contactPhone }}
@@ -157,7 +170,7 @@
                     @else
                         <a href="{{ url('/contactos') }}" class="btn btn-secondary">Ver contactos</a>
                     @endif
-                    <a href="{{ url($guideUrl) }}" class="btn btn-secondary">Guia <x-icon name="arrow-right" :size="14" /></a>
+                    <a href="{{ url($guideUrl) }}" class="btn btn-secondary">O que fazer <x-icon name="arrow-right" :size="14" /></a>
                 </div>
             </div>
         </div>

@@ -3,8 +3,6 @@
 @section('title', 'Falta de água - Faltou Portugal')
 @section('description', 'Relate falhas de água com localização rápida e comentários da comunidade.')
 
-@include('partials.leaflet')
-
 @section('content')
     @include('outages._page', [
         'type' => 'water',
@@ -14,8 +12,8 @@
         'title' => 'Reportar falta de água',
         'lead' => 'Os avisos ficam públicos durante 24 horas. Indique a localização e, se quiser, deixe uma nota curta.',
         'impacts' => [
-            'residencial' => 'Residencial',
-            'comercial' => 'Comercial',
+            'residencial' => 'Casa',
+            'comercial' => 'Comércio',
             'rua' => 'Zona pública',
             'outros' => 'Outros',
         ],

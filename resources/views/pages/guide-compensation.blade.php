@@ -53,12 +53,17 @@
 @endpush
 
 @section('guide-icon', 'scale')
-@section('guide-heading', 'Danos por falha de energia: como pedir indemnização?')
-@section('guide-lead', 'Se a falta de luz ou um pico de tensão estragou os seus equipamentos, você tem direitos. Saiba como ativá-los.')
+@section('guide-heading', 'Como pedir uma indemnização por falta de luz?')
+@section('guide-lead', 'Se a falha ou um pico de tensão danificou os seus equipamentos, veja o que deve reunir e como fazer o pedido.')
+
+@section('guide-actions')
+        <a href="#provas" class="btn btn-secondary">Que provas reunir</a>
+        <a href="#pedido" class="btn btn-secondary">Onde fazer o pedido</a>
+@endsection
 
 @section('guide-body')
     <div class="callout callout-sand">
-        <h3 class="flex items-center gap-2"><x-icon name="info" :size="18" /> Nota importante</h3>
+        <h2 class="flex items-center gap-2"><x-icon name="info" :size="18" /> Nota importante</h2>
         <p>Este guia aplica-se a consumidores em Portugal Continental ligados à rede de baixa tensão (domésticos). O operador responsável pela distribuição é a <strong>E-Redes</strong> (antiga EDP Distribuição).</p>
     </div>
 
@@ -70,7 +75,7 @@
         </div>
     </div>
 
-    <div class="guide-step">
+    <div id="provas" class="guide-step">
         <span class="guide-step-number">2</span>
         <div>
             <h2>Reúna provas</h2>
@@ -84,7 +89,7 @@
         </div>
     </div>
 
-    <div class="guide-step">
+    <div id="pedido" class="guide-step">
         <span class="guide-step-number">3</span>
         <div>
             <h2>Apresente a reclamação</h2>
@@ -111,7 +116,7 @@
 
 @section('guide-aside')
     <div class="card">
-        <div class="card-title">Checklist do processo</div>
+        <div class="card-title">O que reunir</div>
         <ul class="mt-3 space-y-2.5 text-sm">
             @foreach (['Data e hora da falha', 'Fotografias dos danos', 'Relatório técnico', 'Orçamento ou fatura', 'Código CPE (fatura da luz)'] as $item)
                 <li class="flex items-start gap-2.5"><x-icon name="check-circle" :size="16" class="mt-0.5 shrink-0 text-success" /> {{ $item }}</li>

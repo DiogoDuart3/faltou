@@ -3,8 +3,6 @@
 @section('title', 'Falta de eletricidade - Faltou Portugal')
 @section('description', 'Partilhe rapidamente um aviso de falta de eletricidade na sua localidade.')
 
-@include('partials.leaflet')
-
 @section('content')
     @include('outages._page', [
         'type' => 'power',
@@ -14,8 +12,8 @@
         'title' => 'Reportar falta de luz',
         'lead' => 'Os avisos ficam públicos durante 24 horas. Indique a localização e, se quiser, deixe uma nota curta.',
         'impacts' => [
-            'residencial' => 'Residencial',
-            'comercial' => 'Comercial',
+            'residencial' => 'Casa',
+            'comercial' => 'Comércio',
             'rua' => 'Iluminação pública',
             'outros' => 'Outros',
         ],

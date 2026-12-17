@@ -27,15 +27,14 @@ class OutageCommentController extends Controller
     public function store(Request $request): JsonResponse
     {
         $validated = $request->validate([
+            'client_id' => ['sometimes', 'string', 'alpha_dash:ascii', 'min:16', 'max:64'],
+            'created_ms' => ['sometimes', 'integer', 'digits:13'],
             'type' => ['required', 'in:power,water'],
             'text' => ['required', 'string', 'max:140'],
         ]);
 
-        $comment = OutageComment::create([
-            'type' => $validated['type'],
-            'text' => trim($validated['text']),
-        ]);
+        $comment = OutageComment::submit($validated);
 
-        return response()->json($comment, 201);
+        return response()->json($comment, $comment->wasRecentlyCreated ? 201 : 200);
     }
 }
